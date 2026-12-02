@@ -9,3 +9,8 @@ build
 
 # Ignore IDE compiled output
 bin
+
+reports/
+test-output/
+sf-chrome-profile/
+playwright-profile/

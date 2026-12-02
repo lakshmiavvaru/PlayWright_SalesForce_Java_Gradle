@@ -5,7 +5,13 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 
 public class AccountsPage {
+    public record AccountDetails(String name, String phone, String website) {}
+
     private final Page page;
+    private String createdAccountName;
+    private String phone;
+    private String website;
+
 
     // Locators
     private final Locator newButton;
@@ -34,9 +40,15 @@ public class AccountsPage {
     }
 
     // Open the New Account modal and submit the form
-    public void createAccount(String accountName, String phone, String website) {
+    public AccountDetails createAccount() {
+
+         String uniqueId = String.valueOf(System.currentTimeMillis());
+         createdAccountName = "Playwright Corp " + uniqueId;
+         phone = "9" + uniqueId.substring(uniqueId.length() - 9); // 10-digit random phone
+         website = "https://corp" + uniqueId + ".example.com";
+
         newButton.click();
-        accountNameInput.fill(accountName);
+        accountNameInput.fill(createdAccountName);
 
         if (phone != null && !phone.isEmpty()) {
             phoneInput.fill(phone);
@@ -47,6 +59,7 @@ public class AccountsPage {
 
         saveButton.click();
         page.waitForURL("**/lightning/r/Account/**/view");
+        return new AccountDetails(createdAccountName, phone, website);
     }
 
     // Retrieve the Account Name shown in the record header after saving
