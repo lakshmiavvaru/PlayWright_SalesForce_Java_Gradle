@@ -1,0 +1,9 @@
+2026/12/01-22:21:26.264 5d80 Reusing MANIFEST D:\PlayWright_SalesForce_Java_Gradle-main\SalesCloud\sf-chrome-profile\Default\IndexedDB\https_customer-business-9216.lightning.force.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/12/01-22:21:26.264 5d80 Recovering log #15
+2026/12/01-22:21:26.267 5d80 Reusing old log D:\PlayWright_SalesForce_Java_Gradle-main\SalesCloud\sf-chrome-profile\Default\IndexedDB\https_customer-business-9216.lightning.force.com_0.indexeddb.leveldb/000015.log 
+2026/12/01-22:21:27.459 74b8 Compacting 1@1 + 1@2 files
+2026/12/01-22:21:27.514 74b8 Generated table #18@1: 665 keys, 2128485 bytes
+2026/12/01-22:21:27.514 74b8 Compacted 1@1 + 1@2 files => 2128485 bytes
+2026/12/01-22:21:27.515 74b8 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/01-22:21:27.516 74b8 Delete type=2 #14
+2026/12/01-22:21:27.517 74b8 Delete type=2 #16
