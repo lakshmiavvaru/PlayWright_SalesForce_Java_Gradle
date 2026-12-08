@@ -3,6 +3,7 @@ package org.salesforce.tests;
 import org.salesforce.base.BaseTest;
 import org.salesforce.pages.AccountsPage;
 import org.salesforce.pages.ContactsPage;
+import org.salesforce.pages.OpportunityPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -12,6 +13,7 @@ public class e2eTest extends BaseTest {
     public void verifye2eFlowOfAccountAndContactAndOppCreation() {
         AccountsPage accountsPage = new AccountsPage(page);
         ContactsPage contactsPage = new ContactsPage(page);
+        OpportunityPage opportunityPage = new OpportunityPage(page);
 
         // 1. Create the Account
         accountsPage.navigateToAccounts();
@@ -30,9 +32,12 @@ public class e2eTest extends BaseTest {
         );
 
         ContactsPage.ContactDetails contactDetails = contactsPage.createContactFromAccount();
-        //   Assert.assertTrue(
-        //    contactsPage.isContactDisplayedOnAccount(contactDetails),
-        //    "The new Contact should be displayed on the Account"
-        // );
+        Assert.assertTrue(
+            contactsPage.isContactDisplayedOnAccount(contactDetails),
+            "The new Contact should be displayed on the Account"
+        );
+
+        OpportunityPage.OpportunityDetails opportunityDetails = 
+        opportunityPage.createFromAccount(accountDetails.name());
     }
 }

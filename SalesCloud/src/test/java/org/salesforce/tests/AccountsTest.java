@@ -2,7 +2,6 @@ package org.salesforce.tests;
 
 import org.salesforce.base.BaseTest;
 import org.salesforce.pages.AccountsPage;
-import org.salesforce.pages.ContactsPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 

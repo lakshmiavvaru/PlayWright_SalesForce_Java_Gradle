@@ -24,7 +24,8 @@ public class AccountsPage {
 
     public AccountsPage(Page page) {
         this.page = page;
-        this.newButton = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("New")).first();
+        //this.newButton = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("New")).first();
+        this.newButton = page.getByText("New", new Page.GetByTextOptions().setExact(true));
         this.accountNameInput = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Account Name"));
         this.phoneInput = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Phone"));
         this.websiteInput = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Website"));
